@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PulseDesk</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <h1>PulseDesk</h1>
+
+    <form id="comment-form">
+        <textarea id="comment-text" rows="3" cols="60" maxlength="2000" required></textarea>
+        <br>
+        <button type="submit">Submit comment</button>
+        <span id="form-error"></span>
+    </form>
+
+    <h2>Comments</h2>
+    <table>
+        <thead>
+            <tr><th>ID</th><th>Text</th><th>Status</th><th>Ticket ID</th><th>Created</th></tr>
+        </thead>
+        <tbody id="comments"></tbody>
+    </table>
+
+    <h2>Tickets</h2>
+    <table>
+        <thead>
+            <tr><th>ID</th><th>Title</th><th>Category</th><th>Priority</th><th>Summary</th><th>Comment ID</th></tr>
+        </thead>
+        <tbody id="tickets"></tbody>
+    </table>
+</body>
+</html>

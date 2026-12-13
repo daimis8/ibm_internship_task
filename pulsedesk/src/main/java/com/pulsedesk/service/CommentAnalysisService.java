@@ -22,6 +22,7 @@ public class CommentAnalysisService {
     private final TicketRepository ticketRepository;
     private final HuggingFaceClient huggingFaceClient;
     private final TransactionTemplate transactionTemplate;
+    private final CommentEventPublisher commentEventPublisher;
 
     @Async
     public void analyze(Long commentId, String text) {
@@ -32,6 +33,7 @@ public class CommentAnalysisService {
             log.warn("AI analysis failed for comment {}: {}", commentId, e.getMessage());
             transactionTemplate.executeWithoutResult(status -> findComment(commentId).markAnalysisFailed());
         }
+        commentEventPublisher.publishAnalysisFinished(commentId);
     }
 
     private void saveAnalysis(Long commentId, CommentAnalysis analysis) {
